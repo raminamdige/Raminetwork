@@ -17,7 +17,7 @@
  <div class="topline">
   <div class="logo">RAMI MARKET<small>خرید هوشمند، انتخاب آسان</small></div>
   <div class="search"><input id="search" placeholder="جست‌وجوی کالا، برند یا دسته‌بندی..." aria-label="جست‌وجو"><button onclick="render()">جست‌وجو</button></div>
-  <button class="headbtn" onclick="showCart()">🛒 سبد <span class="cartbadge" id="cartCount">0</span></button>
+  <button class="headbtn" onclick="showAdmin()">⚙️ مدیریت</button><button class="headbtn" onclick="showCart()">🛒 سبد <span class="cartbadge" id="cartCount">0</span></button>
  </div>
  <nav class="nav"><a href="#" onclick="setCat('همه');return false">صفحه اصلی</a><a href="#products">همه کالاها</a><a href="#categories">دسته‌بندی‌ها</a><a href="#footer">درباره ما</a><a href="#footer">تماس با ما</a></nav>
 </header>
@@ -46,10 +46,26 @@
 </main>
 <footer class="footer" id="footer"><div class="footin"><div><div class="logo">RAMI MARKET</div><p>فروشگاه اینترنتی آزمایشی رامی؛ برای تجربه یک خرید ساده و دلپذیر.</p></div><div><b>راهنمای خرید</b><p>نحوه ثبت سفارش<br>رویه ارسال سفارش<br>پرسش‌های متداول</p></div><div><b>ارتباط با ما</b><p>پشتیبانی: به‌زودی<br>این نسخه نمایشی است و پرداخت واقعی ندارد.</p></div></div></footer>
 <div class="mobilebar"><a href="#">🏠 خانه</a><a href="#categories">☷ دسته‌ها</a><a href="#products">🔎 کالاها</a><a href="#" onclick="showCart();return false">🛒 سبد خرید</a></div>
+
+<div class="overlay" id="adminOverlay" onclick="if(event.target===this)hideAdmin()"><div class="panel">
+ <div class="panelhead"><b>پنل مدیریت آزمایشی رامی</b><button class="close" onclick="hideAdmin()">بستن ✕</button></div>
+ <p class="notice">این پنل فقط برای آزمایش در همین مرورگر است و ورود امن یا مدیریت آنلاین ندارد. محصولات اضافه‌شده فقط در همین دستگاه ذخیره می‌شوند.</p>
+ <h3 style="font-size:15px">افزودن محصول جدید</h3>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+  <label style="font-size:12px">نام محصول<input id="adminName" placeholder="مثلاً گوشی هوشمند" style="display:block;width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin-top:5px"></label>
+  <label style="font-size:12px">قیمت به تومان<input id="adminPrice" type="number" min="0" placeholder="مثلاً 2500000" style="display:block;width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin-top:5px"></label>
+  <label style="font-size:12px">دسته‌بندی<select id="adminCat" style="display:block;width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin-top:5px"><option value="دیجیتال">دیجیتال</option><option value="خانه">خانه</option><option value="مد">مد و پوشاک</option><option value="زیبایی">زیبایی</option><option value="ورزش">ورزش</option><option value="کتاب">کتاب</option></select></label>
+  <label style="font-size:12px">نماد تصویری<input id="adminEmoji" maxlength="4" value="🛍️" style="display:block;width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin-top:5px"></label>
+ </div>
+ <button class="primary" style="width:100%;margin-top:12px" onclick="adminAddProduct()">افزودن محصول</button>
+ <h3 style="font-size:15px;margin-top:24px">محصولات افزوده‌شده توسط مدیر</h3>
+ <div id="adminProducts"></div>
+</div></div>
+
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)hideCart()"><div class="panel"><div class="panelhead"><b>سبد خرید شما</b><button class="close" onclick="hideCart()">بستن ✕</button></div><div id="cartItems"></div><div class="total"><span>مبلغ کل</span><span id="cartTotal">۰ تومان</span></div><p class="notice">این نسخه صرفاً نمایشی است. سفارش و پرداخت واقعی انجام نمی‌شود؛ اطلاعات سبد خرید فقط در همین مرورگر ذخیره می‌شود.</p><button class="primary" style="width:100%" onclick="alert('ثبت سفارش واقعی در نسخه آزمایشی فعال نیست.')">ادامه و ثبت سفارش آزمایشی</button></div></div>
 <div class="overlay" id="detailOverlay" onclick="if(event.target===this)hideDetail()"><div class="panel"><div class="panelhead"><b>جزئیات محصول</b><button class="close" onclick="hideDetail()">بستن ✕</button></div><div id="detailBody"></div></div></div>
 <script>
-const products=[
+let products=[
 {id:1,name:'گوشی هوشمند مدل Nova X',cat:'دیجیتال',emoji:'📱',price:12500000,old:13900000,rating:'۴.۷',tag:'پرفروش',desc:'گوشی هوشمند آزمایشی با نمایشگر باکیفیت، حافظه مناسب و طراحی مدرن.'},
 {id:2,name:'هدفون بی‌سیم مدل AirSound',cat:'دیجیتال',emoji:'🎧',price:1890000,old:2290000,rating:'۴.۵',tag:'پیشنهاد ویژه',desc:'هدفون بی‌سیم با طراحی سبک و مناسب استفاده روزمره.'},
 {id:3,name:'ساعت هوشمند مدل Fit Pro',cat:'دیجیتال',emoji:'⌚',price:2450000,old:0,rating:'۴.۶',tag:'جدید',desc:'ساعت هوشمند نمونه با امکانات پایش فعالیت و اعلان‌ها.'},
@@ -63,6 +79,8 @@ const products=[
 {id:11,name:'دفتر یادداشت',cat:'کتاب',emoji:'📓',price:95000,old:0,rating:'۴.۸',tag:'',desc:'دفتر یادداشت مناسب نوشتن ایده‌ها و برنامه‌های روزانه.'},
 {id:12,name:'مجموعه کتاب داستان',cat:'کتاب',emoji:'📚',price:480000,old:0,rating:'۴.۷',tag:'',desc:'مجموعه کتاب داستان نمونه برای علاقه‌مندان مطالعه.'}
 ];
+const savedProducts=JSON.parse(localStorage.getItem('ramiExtraProducts')||'[]');
+products=[...products,...savedProducts];
 let category='همه',cart=JSON.parse(localStorage.getItem('ramiCart')||'{}');
 const money=n=>new Intl.NumberFormat('fa-IR').format(n)+' تومان';
 function render(){
@@ -82,6 +100,37 @@ function drawCart(){const rows=Object.entries(cart).filter(([id,q])=>q>0);let to
 function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();drawCart()}
 function showDetail(id){let p=products.find(x=>x.id===id);document.getElementById('detailBody').innerHTML=`<div class="detail"><div class="detailpic">${p.emoji}</div><div><h3>${p.name}</h3><div class="rating">⭐ ${p.rating} از ۵</div><p>${p.desc}</p><b>${money(p.price)}</b><br><button class="primary" style="margin-top:15px" onclick="addToCart(${p.id});hideDetail()">افزودن به سبد خرید</button></div></div><p class="notice">تصویرها، کالاها و قیمت‌ها نمونه هستند و برای نمایش امکانات فروشگاه قرار داده شده‌اند.</p>`;document.getElementById('detailOverlay').classList.add('show')}
 function hideDetail(){document.getElementById('detailOverlay').classList.remove('show')}
+
+function showAdmin(){document.getElementById('adminOverlay').classList.add('show');drawAdmin()}
+function hideAdmin(){document.getElementById('adminOverlay').classList.remove('show')}
+function adminAddProduct(){
+ const name=document.getElementById('adminName').value.trim();
+ const price=Number(document.getElementById('adminPrice').value);
+ const cat=document.getElementById('adminCat').value;
+ const emoji=document.getElementById('adminEmoji').value.trim()||'🛍️';
+ if(!name||!Number.isFinite(price)||price<=0){alert('نام و قیمت معتبر محصول را وارد کن.');return}
+ const extra=JSON.parse(localStorage.getItem('ramiExtraProducts')||'[]');
+ const id=Date.now();
+ extra.push({id,name,cat,emoji,price,old:0,rating:'—',tag:'جدید',desc:'محصول اضافه‌شده در پنل مدیریت آزمایشی.'});
+ localStorage.setItem('ramiExtraProducts',JSON.stringify(extra));
+ products.push(extra[extra.length-1]);
+ document.getElementById('adminName').value='';
+ document.getElementById('adminPrice').value='';
+ render();drawAdmin();alert('محصول در همین مرورگر اضافه شد.')
+}
+function adminDeleteProduct(id){
+ let extra=JSON.parse(localStorage.getItem('ramiExtraProducts')||'[]');
+ extra=extra.filter(p=>p.id!==id);
+ localStorage.setItem('ramiExtraProducts',JSON.stringify(extra));
+ products=products.filter(p=>p.id!==id);
+ if(cart[id]){delete cart[id];save()}
+ render();drawAdmin()
+}
+function drawAdmin(){
+ const extra=JSON.parse(localStorage.getItem('ramiExtraProducts')||'[]');
+ document.getElementById('adminProducts').innerHTML=extra.length?extra.map(p=>`<div class="cartrow"><span class="cartemoji">${p.emoji}</span><div class="desc"><b>${p.name}</b><br><span class="muted">${money(p.price)}</span></div><button class="close" onclick="adminDeleteProduct(${p.id})">حذف</button></div>`).join(''):'<p class="muted">هنوز محصولی اضافه نکرده‌ای.</p>'
+}
+
 document.getElementById('search').addEventListener('input',render);render();
 </script>
 </body></html>
