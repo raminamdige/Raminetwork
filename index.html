@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAMI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #101827;
+  color: white;
+  font-family: Tahoma, sans-serif;
+}
+header {
+  background: #172b43;
+  padding: 20px;
+  text-align: center;
+}
+header h1 { margin: 0; letter-spacing: 3px; }
+header p { color: #b9c9db; }
+main {
+  padding: 15px;
+  max-width: 650px;
+  margin: auto;
+  padding-bottom: 110px;
+}
+.message {
+  background: #26394e;
+  padding: 14px;
+  border-radius: 14px;
+  margin: 12px 0;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+.user { background: #245078; }
+.note { color: #a9bacb; font-size: 12px; }
+footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  padding: 10px;
+  background: #172337;
+  display: flex;
+  gap: 8px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 16px;
+  direction: rtl;
+}
+button {
+  background: #3184c5;
+  color: white;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+}
+.clear {
+  background: #75434b;
+  margin-bottom: 10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>RAMI</h1>
+  <p>سامانهٔ یادگیری و پژوهش هوشمند</p>
+</header>
+
+<main>
+  <button class="clear" onclick="clearMemory()">
+    پاک کردن حافظه
+  </button>
+  <div id="chat"></div>
+  <p class="note">نسخهٔ آزمایشی؛ حافظه فقط در همین مرورگر ذخیره می‌شود.</p>
+</main>
+
+<footer>
+  <input id="msg" placeholder="پیامت را بنویس...">
+  <button onclick="send()">ارسال</button>
+</footer>
+
+<script>
+const chat = document.getElementById("chat");
+const input = document.getElementById("msg");
+
+let history = [];
+
+try {
+  history = JSON.parse(localStorage.getItem("rami_memory") || "[]");
+  if (!Array.isArray(history)) history = [];
+} catch {
+  history = [];
+}
+
+function showMessage(text, type) {
+  const item = document.createElement("div");
+  item.className = "message " + type;
+  item.textContent = text;
+  chat.appendChild(item);
+}
+
+function saveMemory() {
+  localStorage.setItem("rami_memory", JSON.stringify(history));
+}
+
+function reply(text) {
+  const q = text.toLowerCase();
+
+  if (q.includes("سلام")) {
+    return "سلام! خوش آمدی. من رامی هستم.";
+  }
+
+  if (q.includes("اسمت")) {
+    return "نام من Rami است.";
+  }
+
+  if (q.includes("حالت")) {
+    return "من یک برنامهٔ آزمایشی هستم و آمادهٔ پاسخ‌گویی‌ام.";
+  }
+
+  if (q.includes("رامی")) {
+    return "بله، اینجا هستم. چه چیزی می‌خواهی بررسی کنیم؟";
+  }
+
+  if (q.includes("خداحافظ")) {
+    return "به امید دیدار! گفتگویمان در حافظهٔ محلی باقی می‌ماند.";
+  }
+
+  return "پیامت را دریافت کردم. هنوز مغز هوش مصنوعی به من متصل نشده، اما می‌توانیم قابلیت‌هایم را توسعه بدهیم.";
+}
+
+function send() {
+  const value = input.value.trim();
+  if (!value) return;
+
+  history.push({text: value, type: "user"});
+  showMessage(value, "user");
+
+  const answer = reply(value);
+  history.push({text: answer, type: "bot"});
+  showMessage(answer, "bot");
+
+  saveMemory();
+  input.value = "";
+  window.scrollTo(0, document.body.scrollHeight);
+}
+
+function clearMemory() {
+  if (!confirm("همهٔ گفتگوهای ذخیره‌شده پاک شوند؟")) return;
+  history = [];
+  localStorage.removeItem("rami_memory");
+  chat.innerHTML = "";
+}
+
+input.addEventListener("keydown", function(e) {
+  if (e.key === "Enter") send();
+});
+
+history.forEach(item => showMessage(item.text, item.type));
+</script>
+
+</body>
+</html>
