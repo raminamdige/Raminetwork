@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ef4056">
+<title>Rami Market | فروشگاه اینترنتی</title>
+<style>
+:root{--red:#ef4056;--ink:#252a34;--muted:#777f8c;--line:#eceff2;--bg:#f5f6f8;--green:#00a884}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input{font:inherit}button{cursor:pointer}.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.topline{max-width:1180px;margin:auto;padding:14px 18px;display:flex;align-items:center;gap:18px}.logo{font-size:25px;font-weight:900;color:var(--red);white-space:nowrap}.logo small{display:block;color:#7a818c;font-size:10px;font-weight:500;letter-spacing:1px}.search{flex:1;display:flex;background:#f1f2f4;border-radius:12px;padding:4px}.search input{border:0;outline:0;background:transparent;padding:11px;width:100%;min-width:0}.search button,.primary{border:0;background:var(--red);color:white;border-radius:9px;padding:10px 17px;font-weight:bold}.headbtn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 13px;color:var(--ink);white-space:nowrap}.nav{max-width:1180px;margin:auto;padding:0 18px 12px;display:flex;gap:22px;overflow:auto;white-space:nowrap;color:#555;font-size:13px}.nav a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:22px auto;padding:0 18px}.hero{background:linear-gradient(115deg,#c91e43,#f15b70 60%,#ff9b8c);border-radius:18px;color:white;padding:28px 30px;display:flex;align-items:center;justify-content:space-between;min-height:180px;overflow:hidden}.hero h1{font-size:clamp(23px,4vw,36px);margin:0 0 10px}.hero p{margin:0 0 18px;opacity:.94;line-height:1.9}.hero .pill{background:#fff;color:#c91e43;border:0;border-radius:9px;padding:10px 16px;font-weight:bold}.hero-art{font-size:90px;filter:drop-shadow(0 10px 12px #7c183d55);padding:0 25px}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:28px 0 14px}.sectionhead h2{font-size:19px;margin:0}.muted{color:var(--muted);font-size:12px}.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.cat{background:white;border:1px solid var(--line);border-radius:14px;padding:17px 8px;text-align:center;font-size:13px;transition:.15s}.cat:hover{border-color:var(--red);transform:translateY(-2px)}.cat span{display:block;font-size:29px;margin-bottom:8px}.toolbar{display:flex;gap:9px;overflow:auto;margin:0 0 14px}.filter{border:1px solid var(--line);background:white;padding:8px 13px;border-radius:20px;white-space:nowrap;color:#555}.filter.active{background:#fff0f2;border-color:#ffc4cc;color:#d52c48}.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.product{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;min-width:0;position:relative;display:flex;flex-direction:column}.product:hover{box-shadow:0 7px 24px #17203312}.pic{height:150px;display:grid;place-items:center;background:#fafbfc;border-radius:10px;font-size:65px;margin-bottom:12px}.tag{position:absolute;top:22px;right:22px;background:#fff0f2;color:#d52c48;border-radius:5px;padding:4px 7px;font-size:10px}.product h3{font-size:13px;line-height:1.8;min-height:45px;margin:0 0 8px}.rating{font-size:11px;color:#8a929e;margin-bottom:10px}.price{font-size:17px;font-weight:bold;margin-top:auto;text-align:left}.price small{font-size:11px;font-weight:normal}.old{font-size:11px;color:#999;text-decoration:line-through;text-align:left;margin:5px 0}.add{width:100%;margin-top:10px;border:1px solid #ffd0d6;background:#fff7f8;color:#d52c48;border-radius:8px;padding:9px;font-weight:bold}.add:hover{background:#ffe9ed}.empty{background:white;border:1px dashed #ccd1d8;padding:35px;text-align:center;border-radius:14px;color:#777}.footer{margin-top:42px;background:#fff;border-top:1px solid var(--line);padding:28px 18px}.footin{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footin p{color:#7d8490;font-size:12px;line-height:2}.cartbadge{background:var(--red);color:#fff;border-radius:50%;font-size:10px;padding:2px 6px;margin-right:4px}.overlay{position:fixed;inset:0;background:#11182777;z-index:30;display:none;align-items:center;justify-content:center;padding:16px}.overlay.show{display:flex}.panel{background:#fff;border-radius:16px;max-width:620px;width:100%;max-height:90vh;overflow:auto;padding:20px}.panelhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}.close{border:0;background:#f1f2f4;border-radius:8px;padding:7px 11px}.cartrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.cartemoji{font-size:32px}.cartrow .desc{flex:1;font-size:13px}.qty{display:flex;align-items:center;gap:8px}.qty button{border:1px solid var(--line);background:white;border-radius:6px;padding:3px 8px}.total{display:flex;justify-content:space-between;font-weight:bold;margin:18px 0}.notice{font-size:11px;color:#8b929d;line-height:1.9}.detail{display:grid;grid-template-columns:180px 1fr;gap:18px;padding-top:18px}.detailpic{background:#fafbfc;border-radius:12px;display:grid;place-items:center;font-size:85px;min-height:180px}.detail h3{line-height:1.8}.detail p{font-size:13px;color:#68717e;line-height:2}.mobilebar{display:none}
+@media(max-width:800px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.cats{grid-template-columns:repeat(3,1fr)}.hero-art{font-size:65px;padding:0 5px}}
+@media(max-width:560px){.topline{gap:8px;padding:10px}.logo{font-size:20px}.logo small{font-size:8px}.headbtn{padding:9px}.search button{padding:9px}.nav{gap:16px}.wrap{margin:14px auto;padding:0 12px}.hero{padding:22px 18px;min-height:160px}.hero-art{font-size:48px}.hero p{font-size:12px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product{padding:9px}.pic{height:120px;font-size:54px}.product h3{font-size:12px}.price{font-size:15px}.cats{gap:8px}.cat{padding:12px 4px;font-size:11px}.detail{grid-template-columns:1fr}.detailpic{min-height:130px}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:9px 16px;justify-content:space-around;z-index:8;font-size:12px}.footer{padding-bottom:70px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="topline">
+  <div class="logo">RAMI MARKET<small>خرید هوشمند، انتخاب آسان</small></div>
+  <div class="search"><input id="search" placeholder="جست‌وجوی کالا، برند یا دسته‌بندی..." aria-label="جست‌وجو"><button onclick="render()">جست‌وجو</button></div>
+  <button class="headbtn" onclick="showAdmin()">⚙️ مدیریت</button><button class="headbtn" onclick="showCart()">🛒 سبد <span class="cartbadge" id="cartCount">0</span></button>
+ </div>
+ <nav class="nav"><a href="#" onclick="setCat('همه');return false">صفحه اصلی</a><a href="#products">همه کالاها</a><a href="#categories">دسته‌بندی‌ها</a><a href="#footer">درباره ما</a><a href="#footer">تماس با ما</a></nav>
+</header>
+<main class="wrap">
+ <section class="hero"><div><h1>به دنیای خرید رامی خوش آمدید</h1><p>محصولات متنوع را ببینید، مقایسه کنید و به سبد خریدتان اضافه کنید.</p><button class="pill" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">مشاهده محصولات</button></div><div class="hero-art">🛍️</div></section>
+ <div class="sectionhead" id="categories"><h2>دسته‌بندی‌های محبوب</h2><span class="muted">انتخاب سریع کالا</span></div>
+ <section class="cats">
+  <button class="cat" onclick="setCat('دیجیتال')"><span>📱</span>موبایل و دیجیتال</button>
+  <button class="cat" onclick="setCat('خانه')"><span>🏠</span>خانه و آشپزخانه</button>
+  <button class="cat" onclick="setCat('مد')"><span>👕</span>مد و پوشاک</button>
+  <button class="cat" onclick="setCat('زیبایی')"><span>🧴</span>زیبایی و سلامت</button>
+  <button class="cat" onclick="setCat('ورزش')"><span>⚽</span>ورزش و سفر</button>
+  <button class="cat" onclick="setCat('کتاب')"><span>📚</span>کتاب و لوازم‌تحریر</button>
+ </section>
+ <div class="sectionhead" id="products"><h2>پیشنهادهای رامی</h2><span class="muted" id="resultCount"></span></div>
+ <div class="toolbar" id="filters">
+  <button class="filter active" onclick="setCat('همه',this)">همه محصولات</button>
+  <button class="filter" onclick="setCat('دیجیتال',this)">دیجیتال</button>
+  <button class="filter" onclick="setCat('خانه',this)">خانه</button>
+  <button class="filter" onclick="setCat('مد',this)">پوشاک</button>
+  <button class="filter" onclick="setCat('زیبایی',this)">زیبایی</button>
+  <button class="filter" onclick="setCat('ورزش',this)">ورزش</button>
+  <button class="filter" onclick="setCat('کتاب',this)">کتاب</button>
+ </div>
+ <section class="products" id="productGrid"></section>
+</main>
+<footer class="footer" id="footer"><div class="footin"><div><div class="logo">RAMI MARKET</div><p>فروشگاه اینترنتی آزمایشی رامی؛ برای تجربه یک خرید ساده و دلپذیر.</p></div><div><b>راهنمای خرید</b><p>نحوه ثبت سفارش<br>رویه ارسال سفارش<br>پرسش‌های متداول</p></div><div><b>ارتباط با ما</b><p>پشتیبانی: به‌زودی<br>این نسخه نمایشی است و پرداخت واقعی ندارد.</p></div></div></footer>
+<div class="mobilebar"><a href="#">🏠 خانه</a><a href="#categories">☷ دسته‌ها</a><a href="#products">🔎 کالاها</a><a href="#" onclick="showCart();return false">🛒 سبد خرید</a></div>
+
+<div class="overlay" id="adminOverlay" onclick="if(event.target===this)hideAdmin()"><div class="panel">
+ <div class="panelhead"><b>پنل مدیریت آزمایشی رامی</b><button class="close" onclick="hideAdmin()">بستن ✕</button></div>
+ <p class="notice">این پنل فقط برای آزمایش در همین مرورگر است و ورود امن یا مدیریت آنلاین ندارد. محصولات اضافه‌شده فقط در همین دستگاه ذخیره می‌شوند.</p>
+ <h3 style="font-size:15px">افزودن محصول جدید</h3>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+  <label style="font-size:12px">نام محصول<input id="adminName" placeholder="مثلاً گوشی هوشمند" style="display:block;width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin-top:5px"></label>
+  <label style="font-size:12px">قیمت به تومان<input id="adminPrice" type="number" min="0" placeholder="مثلاً 2500000" style="display:block;width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin-top:5px"></label>
+  <label style="font-size:12px">دسته‌بندی<select id="adminCat" style="display:block;width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin-top:5px"><option value="دیجیتال">دیجیتال</option><option value="خانه">خانه</option><option value="مد">مد و پوشاک</option><option value="زیبایی">زیبایی</option><option value="ورزش">ورزش</option><option value="کتاب">کتاب</option></select></label>
+  <label style="font-size:12px">نماد تصویری<input id="adminEmoji" maxlength="4" value="🛍️" style="display:block;width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin-top:5px"></label>
+ </div>
+ <button class="primary" style="width:100%;margin-top:12px" onclick="adminAddProduct()">افزودن محصول</button>
+ <h3 style="font-size:15px;margin-top:24px">محصولات افزوده‌شده توسط مدیر</h3>
+ <div id="adminProducts"></div>
+</div></div>
+
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)hideCart()"><div class="panel"><div class="panelhead"><b>سبد خرید شما</b><button class="close" onclick="hideCart()">بستن ✕</button></div><div id="cartItems"></div><div class="total"><span>مبلغ کل</span><span id="cartTotal">۰ تومان</span></div><p class="notice">این نسخه صرفاً نمایشی است. سفارش و پرداخت واقعی انجام نمی‌شود؛ اطلاعات سبد خرید فقط در همین مرورگر ذخیره می‌شود.</p><button class="primary" style="width:100%" onclick="alert('ثبت سفارش واقعی در نسخه آزمایشی فعال نیست.')">ادامه و ثبت سفارش آزمایشی</button></div></div>
+<div class="overlay" id="detailOverlay" onclick="if(event.target===this)hideDetail()"><div class="panel"><div class="panelhead"><b>جزئیات محصول</b><button class="close" onclick="hideDetail()">بستن ✕</button></div><div id="detailBody"></div></div></div>
+<script>
+let products=[
+{id:1,name:'گوشی هوشمند مدل Nova X',cat:'دیجیتال',emoji:'📱',price:12500000,old:13900000,rating:'۴.۷',tag:'پرفروش',desc:'گوشی هوشمند آزمایشی با نمایشگر باکیفیت، حافظه مناسب و طراحی مدرن.'},
+{id:2,name:'هدفون بی‌سیم مدل AirSound',cat:'دیجیتال',emoji:'🎧',price:1890000,old:2290000,rating:'۴.۵',tag:'پیشنهاد ویژه',desc:'هدفون بی‌سیم با طراحی سبک و مناسب استفاده روزمره.'},
+{id:3,name:'ساعت هوشمند مدل Fit Pro',cat:'دیجیتال',emoji:'⌚',price:2450000,old:0,rating:'۴.۶',tag:'جدید',desc:'ساعت هوشمند نمونه با امکانات پایش فعالیت و اعلان‌ها.'},
+{id:4,name:'چراغ مطالعه LED',cat:'خانه',emoji:'💡',price:620000,old:790000,rating:'۴.۴',tag:'',desc:'چراغ مطالعه رومیزی با نور قابل تنظیم برای میز کار و مطالعه.'},
+{id:5,name:'ماگ سرامیکی ساده',cat:'خانه',emoji:'☕',price:185000,old:0,rating:'۴.۸',tag:'',desc:'ماگ سرامیکی مناسب نوشیدنی‌های گرم و سرد.'},
+{id:6,name:'کوله‌پشتی روزمره',cat:'مد',emoji:'🎒',price:890000,old:1050000,rating:'۴.۳',tag:'',desc:'کوله‌پشتی سبک برای استفاده روزمره و مدرسه.'},
+{id:7,name:'تی‌شرت ساده نخی',cat:'مد',emoji:'👕',price:390000,old:0,rating:'۴.۲',tag:'',desc:'تی‌شرت ساده با پارچه نخی و طراحی مینیمال.'},
+{id:8,name:'کرم مرطوب‌کننده دست',cat:'زیبایی',emoji:'🧴',price:215000,old:260000,rating:'۴.۵',tag:'',desc:'محصول نمونه مراقبت روزانه پوست دست.'},
+{id:9,name:'توپ فوتبال تمرینی',cat:'ورزش',emoji:'⚽',price:740000,old:0,rating:'۴.۶',tag:'',desc:'توپ تمرینی مناسب بازی و فعالیت ورزشی.'},
+{id:10,name:'بطری آب ورزشی',cat:'ورزش',emoji:'🚰',price:290000,old:350000,rating:'۴.۴',tag:'',desc:'بطری آب قابل حمل برای ورزش و سفر.'},
+{id:11,name:'دفتر یادداشت',cat:'کتاب',emoji:'📓',price:95000,old:0,rating:'۴.۸',tag:'',desc:'دفتر یادداشت مناسب نوشتن ایده‌ها و برنامه‌های روزانه.'},
+{id:12,name:'مجموعه کتاب داستان',cat:'کتاب',emoji:'📚',price:480000,old:0,rating:'۴.۷',tag:'',desc:'مجموعه کتاب داستان نمونه برای علاقه‌مندان مطالعه.'}
+];
+const savedProducts=JSON.parse(localStorage.getItem('ramiExtraProducts')||'[]');
+products=[...products,...savedProducts];
+let category='همه',cart=JSON.parse(localStorage.getItem('ramiCart')||'{}');
+const money=n=>new Intl.NumberFormat('fa-IR').format(n)+' تومان';
+function render(){
+ const q=document.getElementById('search').value.trim().toLowerCase();
+ const list=products.filter(p=>(category==='همه'||p.cat===category)&&(!q||(p.name+' '+p.cat).toLowerCase().includes(q)));
+ document.getElementById('resultCount').textContent=new Intl.NumberFormat('fa-IR').format(list.length)+' کالا';
+ document.getElementById('productGrid').innerHTML=list.length?list.map(p=>`<article class="product"><div class="pic" onclick="showDetail(${p.id})">${p.emoji}</div>${p.tag?`<span class="tag">${p.tag}</span>`:''}<h3 onclick="showDetail(${p.id})" style="cursor:pointer">${p.name}</h3><div class="rating">⭐ ${p.rating}　|　ارسال فروشگاه رامی</div>${p.old?`<div class="old">${money(p.old)}</div>`:'<div class="old">&nbsp;</div>'}<div class="price">${money(p.price)}</div><button class="add" onclick="addToCart(${p.id})">افزودن به سبد خرید</button></article>`).join(''):'<div class="empty" style="grid-column:1/-1">محصولی با این مشخصات پیدا نشد.</div>';
+ updateCount();
+}
+function setCat(c,btn){category=c;document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');else{const b=[...document.querySelectorAll('.filter')].find(x=>x.textContent.includes(c==='همه'?'همه محصولات':c));if(b)b.classList.add('active')}render();document.getElementById('products').scrollIntoView({behavior:'smooth'});}
+function save(){localStorage.setItem('ramiCart',JSON.stringify(cart));updateCount()}
+function updateCount(){let n=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('cartCount').textContent=new Intl.NumberFormat('fa-IR').format(n)}
+function addToCart(id){cart[id]=(cart[id]||0)+1;save();const b=event.currentTarget;b.textContent='اضافه شد ✓';setTimeout(()=>b.textContent='افزودن به سبد خرید',900)}
+function showCart(){document.getElementById('cartOverlay').classList.add('show');drawCart()}
+function hideCart(){document.getElementById('cartOverlay').classList.remove('show')}
+function drawCart(){const rows=Object.entries(cart).filter(([id,q])=>q>0);let total=0;document.getElementById('cartItems').innerHTML=rows.length?rows.map(([id,q])=>{let p=products.find(x=>x.id==id);total+=p.price*q;return `<div class="cartrow"><div class="cartemoji">${p.emoji}</div><div class="desc"><b>${p.name}</b><br><span class="muted">${money(p.price)}</span></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button>${q}<button onclick="changeQty(${id},1)">+</button></div></div>`}).join(''):'<div class="empty" style="margin-top:16px">سبد خرید خالی است.</div>';document.getElementById('cartTotal').textContent=money(total);updateCount()}
+function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();drawCart()}
+function showDetail(id){let p=products.find(x=>x.id===id);document.getElementById('detailBody').innerHTML=`<div class="detail"><div class="detailpic">${p.emoji}</div><div><h3>${p.name}</h3><div class="rating">⭐ ${p.rating} از ۵</div><p>${p.desc}</p><b>${money(p.price)}</b><br><button class="primary" style="margin-top:15px" onclick="addToCart(${p.id});hideDetail()">افزودن به سبد خرید</button></div></div><p class="notice">تصویرها، کالاها و قیمت‌ها نمونه هستند و برای نمایش امکانات فروشگاه قرار داده شده‌اند.</p>`;document.getElementById('detailOverlay').classList.add('show')}
+function hideDetail(){document.getElementById('detailOverlay').classList.remove('show')}
+
+function showAdmin(){document.getElementById('adminOverlay').classList.add('show');drawAdmin()}
+function hideAdmin(){document.getElementById('adminOverlay').classList.remove('show')}
+function adminAddProduct(){
+ const name=document.getElementById('adminName').value.trim();
+ const price=Number(document.getElementById('adminPrice').value);
+ const cat=document.getElementById('adminCat').value;
+ const emoji=document.getElementById('adminEmoji').value.trim()||'🛍️';
+ if(!name||!Number.isFinite(price)||price<=0){alert('نام و قیمت معتبر محصول را وارد کن.');return}
+ const extra=JSON.parse(localStorage.getItem('ramiExtraProducts')||'[]');
+ const id=Date.now();
+ extra.push({id,name,cat,emoji,price,old:0,rating:'—',tag:'جدید',desc:'محصول اضافه‌شده در پنل مدیریت آزمایشی.'});
+ localStorage.setItem('ramiExtraProducts',JSON.stringify(extra));
+ products.push(extra[extra.length-1]);
+ document.getElementById('adminName').value='';
+ document.getElementById('adminPrice').value='';
+ render();drawAdmin();alert('محصول در همین مرورگر اضافه شد.')
+}
+function adminDeleteProduct(id){
+ let extra=JSON.parse(localStorage.getItem('ramiExtraProducts')||'[]');
+ extra=extra.filter(p=>p.id!==id);
+ localStorage.setItem('ramiExtraProducts',JSON.stringify(extra));
+ products=products.filter(p=>p.id!==id);
+ if(cart[id]){delete cart[id];save()}
+ render();drawAdmin()
+}
+function drawAdmin(){
+ const extra=JSON.parse(localStorage.getItem('ramiExtraProducts')||'[]');
+ document.getElementById('adminProducts').innerHTML=extra.length?extra.map(p=>`<div class="cartrow"><span class="cartemoji">${p.emoji}</span><div class="desc"><b>${p.name}</b><br><span class="muted">${money(p.price)}</span></div><button class="close" onclick="adminDeleteProduct(${p.id})">حذف</button></div>`).join(''):'<p class="muted">هنوز محصولی اضافه نکرده‌ای.</p>'
+}
+
+document.getElementById('search').addEventListener('input',render);render();
+</script>
+</body></html>
